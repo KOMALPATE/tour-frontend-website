@@ -1,0 +1,32 @@
+<div class="hero">
+  <div class="overlay">
+    <div class="hero-content">
+      <h1>Explore Amazing Tours ✈️</h1>
+      <p>Discover beautiful places with unforgettable experiences</p>
+    </div>
+  </div>
+</div>
+
+<div class="tour-section">
+  <div class="tour-grid">
+    @for (tour of tours(); track tour.id) {
+      <div class="tour-card">
+        <div class="tour-content">
+          <h2>{{ tour.title }}</h2>
+
+          <div class="tour-info">
+            <p>📍 {{ tour.location }}</p>
+            <p>💰 ₹{{ tour.price }}</p>
+            <p>📅 {{ tour.days }} Days</p>
+          </div>
+
+          <p class="description">
+            {{ tour.description }}
+          </p>
+
+          <button class="book-btn" (click)="goToTourDetails(tour.id)">Book Now →</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

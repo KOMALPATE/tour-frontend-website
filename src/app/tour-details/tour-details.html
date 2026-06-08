@@ -1,0 +1,83 @@
+<div class="tour-page">
+  <section class="hero-section">
+    <img [src]="tour?.image" alt="{{ tour?.title }}" class="hero-image" />
+
+    <div class="hero-overlay">
+      <span class="badge"> ✈ Premium Package </span>
+
+      <h1>{{ tour?.title }}</h1>
+
+      <p class="subtitle">Explore the beauty of {{ tour?.location }}</p>
+
+      <div class="hero-info">
+        <span>📍 {{ tour?.location }}</span>
+
+        <span>📅 {{ tour?.days }} Days</span>
+
+        <span>💰 ₹{{ tour?.price }}</span>
+      </div>
+
+      <div class="action-buttons">
+        <button class="hotel-btn" (click)="goToHotels()">🏨 View Hotels</button>
+
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="details-container">
+    <div class="info-card">
+      <h2>🌍 Tour Overview</h2>
+      <p>{{ tour?.description }}</p>
+    </div>
+
+    <div class="info-card">
+      <h2>🏨 Hotel Details</h2>
+
+      @if (hotels.length > 0) {
+        <ul class="hotel-list">
+          @for (hotel of hotels; track hotel.id) {
+            <li>🏨 {{ hotel.hotel_name }}</li>
+          }
+        </ul>
+
+        <button class="hotel-view-btn" (click)="goToHotels()">View All Hotels →</button>
+      } @else {
+        <p>No hotels available.</p>
+      }
+    </div>
+    <div class="info-card">
+      <h2>🗓 Day Wise Itinerary</h2>
+
+      <p style="white-space: pre-line">
+        {{ tour?.itinerary }}
+      </p>
+    </div>
+
+    <div class="price-card">
+      <h2>Starting From</h2>
+      <div class="price">₹{{ tour?.price }}</div>
+      <button class="reserve-btn">Reserve Your Seat</button>
+    </div>
+
+    <!-- Last Full Width Map -->
+    <div class="map-section">
+      <div class="map-header">
+        <h2>📍 Tour Location</h2>
+        <span>{{ tour?.location }}</span>
+      </div>
+
+      @if (safeMapUrl) {
+        <iframe [src]="safeMapUrl" loading="lazy"> </iframe>
+      }
+    </div>
+
+    <!-- <div class="video-section">
+      <h2>🎥 Destination Video</h2>
+
+      @if (safeYoutubeUrl) {
+        <iframe [src]="safeYoutubeUrl" width="100%" height="500" allowfullscreen> </iframe>
+      }
+    </div> -->
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="explore-container">
+  @if (explore) {
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <img [src]="explore.banner_image" alt="Destination" />
+
+      <div class="overlay">
+        <h1>{{ explore.destination_name }}</h1>
+        <p>{{ explore.description }}</p>
+      </div>
+    </div>
+
+    <!-- Best Time -->
+    <div class="info-box">
+      <h2>Best Time To Visit</h2>
+      <p>{{ explore.best_time }}</p>
+    </div>
+
+    <!-- Highlights -->
+    <section class="section">
+      <h2>Highlights</h2>
+
+      <div class="highlight-grid">
+        @for (item of highlights; track item.id) {
+          <div class="card">
+            {{ item.title }}
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Attractions -->
+    <section class="section">
+      <h2>Top Attractions</h2>
+
+      <div class="attraction-grid">
+        @for (attraction of attractions; track attraction.id) {
+          <div class="attraction-card">
+            <img [src]="attraction.image" [alt]="attraction.place_name" />
+
+            <h3>{{ attraction.place_name }}</h3>
+
+            <p>{{ attraction.description }}</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Package Button -->
+    <div class="btn-area">
+      <button class="package-btn">View Packages →</button>
+    </div>
+  }
+</div>

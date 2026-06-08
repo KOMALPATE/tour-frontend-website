@@ -1,0 +1,76 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=2000') center/cover
+      no-repeat;
+}
+
+.login-card {
+  width: 420px;
+  padding: 45px 35px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.35);
+
+  text-align: center;
+}
+
+.login-card h2 {
+  color: #fff;
+  font-size: 42px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.login-card p {
+  color: #dbeafe;
+  margin-bottom: 30px;
+}
+
+.login-card input {
+  width: 92%;
+  height: 55px;
+
+  border: none;
+  outline: none;
+
+  border-radius: 12px;
+  padding: 0 18px;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.login-card button {
+  width: 100%;
+  height: 55px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(14, 165, 233, 0.4);
+}

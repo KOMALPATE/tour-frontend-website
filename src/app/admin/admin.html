@@ -1,0 +1,55 @@
+<div class="admin-container">
+  <div class="form-card">
+    <h1>🏨 Add New Hotel</h1>
+    <p>Add luxury hotels for your customers</p>
+
+    <form (ngSubmit)="saveHotel()">
+      <div class="form-group">
+        <label>Tour ID</label>
+        <input [(ngModel)]="hotel.tour_id" name="tour_id" placeholder="Enter Tour ID" />
+      </div>
+
+      <div class="form-group">
+        <label>Select Tour</label>
+
+        <select [(ngModel)]="hotel.tour_id" name="tour_id">
+          <option value="">Choose Tour</option>
+
+          @for (tour of tours; track tour.id) {
+            <option [value]="tour.id">{{ tour.title }} - {{ tour.location }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Hotel Name</label>
+        <input
+          type="text"
+          [(ngModel)]="hotel.hotel_name"
+          name="hotel_name"
+          placeholder="Enter hotel name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Location</label>
+        <input
+          type="text"
+          [(ngModel)]="hotel.location"
+          name="location"
+          placeholder="Enter location"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Price</label>
+        <input [(ngModel)]="hotel.price" name="price" placeholder="Enter price" />
+      </div>
+      <div class="btn-section">
+        <button type="submit" class="save-btn">Save Hotel</button>
+
+        <button type="button" class="cancel-btn" (click)="cancelForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
