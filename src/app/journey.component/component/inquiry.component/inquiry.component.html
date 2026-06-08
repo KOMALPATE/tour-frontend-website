@@ -1,0 +1,74 @@
+<div class="inquiry-page">
+  <div class="inquiry-card">
+    <div class="badge">🌍 Premium Travel Experience</div>
+
+    <h1>✈ Plan Your Dream Journey</h1>
+
+    <p class="subtitle">Tell us about your travel plans and we'll create the perfect experience.</p>
+
+    <form (ngSubmit)="saveInquiry()">
+      <div class="form-group">
+        <label>👤 Full Name</label>
+        <input
+          type="text"
+          [(ngModel)]="inquiry.name"
+          name="name"
+          placeholder="Enter your full name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>📧 Email Address</label>
+        <input
+          type="email"
+          [(ngModel)]="inquiry.email"
+          name="email"
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>📱 Mobile Number</label>
+        <input
+          type="text"
+          [(ngModel)]="inquiry.mobile"
+          name="mobile"
+          placeholder="Enter mobile number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>📍 Destination</label>
+
+        <select [(ngModel)]="inquiry.destination" name="destination">
+          <option value="">Choose Destination</option>
+
+          @for (tour of tours; track tour.id) {
+            <option [value]="tour.location">{{ tour.title }} - {{ tour.location }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>📅 Travel Date</label>
+
+          <input type="date" [(ngModel)]="inquiry.travel_date" name="travel_date" />
+        </div>
+
+        <div class="form-group">
+          <label>👥 Travelers</label>
+
+          <input
+            type="number"
+            [(ngModel)]="inquiry.persons"
+            name="persons"
+            placeholder="No. of Travelers"
+          />
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit"\>Continue Your Journey →</button>
+    </form>
+  </div>
+</div>

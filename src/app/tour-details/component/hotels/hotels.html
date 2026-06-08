@@ -1,0 +1,29 @@
+<div class="hotel-page">
+  <div class="page-header">
+    <h1>🏨 Luxury Hotels</h1>
+    <p>Choose the perfect stay for your journey</p>
+  </div>
+
+  <div class="hotel-container">
+    @for (hotel of hotels; track hotel.id) {
+      <div class="hotel-card">
+        <div class="hotel-image">
+          <img
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
+            alt="Hotel"
+          />
+        </div>
+
+        <div class="hotel-content">
+          <h2>{{ hotel.hotel_name }}</h2>
+
+          <p class="location">📍 {{ hotel.location }}</p>
+
+          <p class="price">₹{{ hotel.price }}</p>
+
+          <button class="book-btn">Book Now →</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
