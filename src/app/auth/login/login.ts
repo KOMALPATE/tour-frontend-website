@@ -18,18 +18,21 @@ export class Login {
     password: '',
   };
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {
+    this.login();
+  }
 
   login() {
-    this.http.post('http://localhost:3000/login', this.loginData).subscribe({
+    this.http.post('http://localhost:3000/api/app/login', this.loginData).subscribe({
       next: (res: any) => {
         alert('Login Successful');
-
-        // Redirect to Home page
         this.router.navigate(['/home']);
       },
-
       error: (err) => {
+        console.log(err);
         alert('Invalid Email or Password');
       },
     });
